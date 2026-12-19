@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسار البيانات - فريق ناسا</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>مسار البيانات</h1>
+        <p>رحلة طلب واحد: من متصفح الطالب إلى قاعدة البيانات ثم العودة</p>
+        <nav><a href="index.html">الرئيسية والبنية التحتية</a><a href="data-path.html" class="active" aria-current="page">مسار البيانات</a><a href="security.html">الأمان وحدود التشفير</a><a href="team.html">الفريق والمراقب</a></nav>
+    </header>
+    <main class="container">
+
+        <section class="panel">
+            <h2>الرحلة خطوة بخطوة</h2>
+            <p>مثال: طالب يسجل الدخول إلى منصة المدرسة ليعرف درجاته.</p>
+            <ol class="flow">
+                <li><strong>المتصفح (العميل):</strong> يرسل طلبًا يحمل اسم المستخدم وكلمة المرور.</li>
+                <li><strong>طبقة العرض:</strong> تستقبل المدخلات من النموذج وتمررها إلى الخادم.</li>
+                <li><strong>طبقة المنطق:</strong> تفحص الطلب من الأكواد الخبيثة وحقن قواعد البيانات، وتتحقق من الهوية والصلاحيات.</li>
+                <li><strong>طبقة البيانات:</strong> تنفذ الاستعلام المسموح به فقط وتعيد النتيجة.</li>
+                <li><strong>العودة:</strong> تعود النتيجة عبر طبقة المنطق ثم الواجهة إلى المتصفح في صورة استجابة.</li>
+            </ol>
+        </section>
+
+        <section class="panel">
+            <h2>طريقتا الإرسال GET وPOST</h2>
+            <table>
+                <tr><th>وجه المقارنة</th><th>GET</th><th>POST</th></tr>
+                <tr><td>الغرض</td><td>جلب البيانات من الخادم</td><td>إرسال بيانات كبيرة أو حساسة</td></tr>
+                <tr><td>مكان البيانات</td><td>ظاهرة في شريط العنوان</td><td>مخفية داخل متن الطلب</td></tr>
+                <tr><td>مناسبة لكلمات المرور؟</td><td>لا</td><td>نعم، مع التشفير</td></tr>
+                <tr><td>ميزة إضافية</td><td>سريعة ويمكن حفظ الرابط</td><td>حماية أكبر، وتستهلك معالجة أكثر</td></tr>
+            </table>
+            <p class="note">في معمل البرمجة بإدارة قنا لاحظ الطلاب أن GET يُظهر كلمات البحث في الرابط، بينما POST يخفيها.</p>
+        </section>
+
+        <section class="panel">
+            <h2>أين يمكن أن يتعرض الطلب للخطر؟</h2>
+            <ul>
+                <li>أثناء الانتقال عبر الشبكة، ويحميه التشفير (HTTPS).</li>
+                <li>عند الاستعلام من قاعدة البيانات، وتحميه فلترة المدخلات في طبقة المنطق.</li>
+                <li>عند الوصول المباشر إلى قاعدة البيانات، وتمنعه العزلة والصلاحيات.</li>
+            </ul>
+        </section>
+
+        <div class="pager"><a class="btn btn-back" href="index.html">السابق: الرئيسية والبنية التحتية</a><a class="btn" href="security.html">التالي: الأمان وحدود التشفير</a></div>
+    </main>
+    <footer><p>فريق ناسا · مادة البرمجة · الصف الثاني بكالوريا · الجمهورية الجديدة المشتركة — قنا التعليمية</p></footer>
+</body>
+</html>
